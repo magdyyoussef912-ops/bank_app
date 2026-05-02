@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy-950: #020917;
+  --navy-900: #050f24;
+  --navy-800: #0a1931;
+  --navy-700: #0f2340;
+  --gold-400: #f0c14b;
+  --gold-500: #d4a017;
+  --emerald-400: #34d399;
+  --emerald-500: #10b981;
+}
+
+* {
+  font-family: 'Cairo', 'DM Sans', sans-serif;
+  direction: rtl;
+}
+
+body {
+  background-color: var(--navy-950);
+  color: #e2e8f0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0a1931;
+}
+::-webkit-scrollbar-thumb {
+  background: #162d52;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d4a017;
+}
+
+@layer components {
+  .card-glass {
+    @apply bg-navy-800/80 backdrop-blur-md border border-white/5 rounded-2xl;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 font-semibold px-6 py-3 rounded-xl
+    hover:from-gold-400 hover:to-gold-300 transition-all duration-200 shadow-lg shadow-gold-500/20
+    disabled:opacity-50 disabled:cursor-not-allowed active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply bg-navy-700/80 text-slate-200 font-medium px-6 py-3 rounded-xl border border-white/10
+    hover:bg-navy-600/80 hover:border-white/20 transition-all duration-200 active:scale-95;
+  }
+
+  .btn-danger {
+    @apply bg-red-500/10 text-red-400 font-medium px-6 py-3 rounded-xl border border-red-500/20
+    hover:bg-red-500/20 transition-all duration-200 active:scale-95;
+  }
+
+  .input-field {
+    @apply w-full bg-navy-900/60 border border-white/10 rounded-xl px-4 py-3 text-slate-200
+    placeholder-slate-500 focus:outline-none focus:border-gold-500/50 focus:ring-1 focus:ring-gold-500/30
+    transition-all duration-200;
+  }
+
+  .stat-card {
+    @apply card-glass p-6 relative overflow-hidden;
+  }
+
+  .badge-active {
+    @apply bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-3 py-1 rounded-full text-xs font-medium;
+  }
+
+  .badge-blocked {
+    @apply bg-red-500/10 text-red-400 border border-red-500/20 px-3 py-1 rounded-full text-xs font-medium;
+  }
+
+  .badge-default {
+    @apply bg-gold-500/10 text-gold-400 border border-gold-500/20 px-3 py-1 rounded-full text-xs font-medium;
+  }
+
+  .table-row {
+    @apply border-b border-white/5 hover:bg-white/5 transition-colors duration-150;
+  }
+
+  .shimmer {
+    background: linear-gradient(90deg, #0a1931 25%, #0f2340 50%, #0a1931 75%);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.page-enter {
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.credit-card {
+  background: linear-gradient(135deg, #0f2340 0%, #162d52 50%, #0f2340 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.credit-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(212, 160, 23, 0.15) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.credit-card::after {
+  content: '';
+  position: absolute;
+  bottom: -50%;
+  left: -20%;
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.sidebar-item {
+  @apply flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-white/5
+  transition-all duration-200 cursor-pointer relative;
+}
+
+.sidebar-item.active {
+  @apply text-gold-400 bg-gold-500/10 border border-gold-500/10;
+}
+
+.sidebar-item.active::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 60%;
+  background: #d4a017;
+  border-radius: 3px 0 0 3px;
+}
+
+/* Modal overlay */
+.modal-overlay {
+  @apply fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4;
+}
+
+.modal-content {
+  @apply card-glass w-full max-w-md p-6 shadow-2xl animate-slide-up;
+}
